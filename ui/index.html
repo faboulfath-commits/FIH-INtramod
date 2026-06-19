@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projet C + IA - Interface</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Interface du projet C + IA</h1>
+      <p>Front-end de démonstration pour le backend C et SQLite.</p>
+    </header>
+
+    <section class="card">
+      <h2>Ajouter une note</h2>
+      <input id="note-input" type="text" placeholder="Entrez un message" />
+      <button id="add-note">Ajouter</button>
+    </section>
+
+    <section class="card">
+      <h2>Liste des notes</h2>
+      <button id="load-notes">Charger</button>
+      <div id="notes-list">Aucune note chargée.</div>
+    </section>
+
+    <section class="card">
+      <h2>Question à l’IA</h2>
+      <input id="ai-input" type="text" placeholder="Pose ta question" />
+      <button id="ask-ai">Envoyer</button>
+      <div id="ai-response">Réponse IA affichée ici.</div>
+    </section>
+
+    <footer>
+      <p>Note : cette interface est un prototype statique. Il faut connecter un serveur HTTP ou étendre le backend C pour utiliser les actions réelles.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

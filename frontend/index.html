@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>FIH IntraEsisa</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Conteneur principal de l'application -->
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">FI</div>
+        <div>
+          <h1>FIH Intramod</h1>
+          <p>Plateforme pédagogique ESISA</p>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <a href="#dashboard" class="active">Tableau de bord</a>
+        <a href="#overview">Vue générale</a>
+        <a href="#events">Événements</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p>Version 1.0</p>
+        <span>ESISA gestion</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="page-header" id="dashboard">
+        <div>
+          <p class="eyebrow">Tableau de bord</p>
+          <h2 id="welcomeTitle">Bienvenue</h2>
+          <p id="roleDescription">Accès personnalisé selon votre rôle.</p>
+        </div>
+        <button class="secondary-button" id="logoutBtn">Se déconnecter</button>
+      </section>
+
+      <section class="kpi-grid">
+        <article class="kpi-card">
+          <span class="kpi-label">Rôle</span>
+          <h3 id="roleBadge">Étudiant</h3>
+          <p id="userName">Nom de l'utilisateur</p>
+        </article>
+
+        <article class="kpi-card">
+          <span class="kpi-label">Absences</span>
+          <h3 id="summaryAbsences">-</h3>
+          <p>Suivi des absences</p>
+        </article>
+
+        <article class="kpi-card accent-card">
+          <span class="kpi-label">Solde restant</span>
+          <h3 id="summaryBalance">-</h3>
+          <p>Montant dû pour l'année</p>
+        </article>
+      </section>
+
+      <section id="studentPanel" class="content-section hidden">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Étudiant</p>
+            <h3>Mon espace étudiant</h3>
+          </div>
+          <button class="secondary-button" id="refreshStudentData">Rafraîchir</button>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="dashboard-card">
+            <h4>Emploi du temps</h4>
+            <ul id="timetableList" class="detail-list"></ul>
+          </div>
+
+          <div class="dashboard-card">
+            <h4>Validation des modules</h4>
+            <ul id="moduleList" class="detail-list"></ul>
+          </div>
+
+          <div class="dashboard-card">
+            <h4>Événements ESISA</h4>
+            <ul id="studentEventList" class="detail-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="profPanel" class="content-section hidden">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Professeur</p>
+            <h3>Accès pédagogique</h3>
+          </div>
+          <button class="secondary-button" id="refreshProfData">Rafraîchir</button>
+        </div>
+
+        <div class="table-panel">
+          <table class="student-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Étudiant</th>
+                <th>Note</th>
+                <th>Absences</th>
+                <th>Modules</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="profStudentTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="section-body">
+          <h4>Mon emploi du temps</h4>
+          <ul id="profScheduleList" class="detail-list"></ul>
+        </div>
+
+        <div class="section-body">
+          <h4>Professeurs</h4>
+          <div id="professorList" class="event-grid"></div>
+        </div>
+
+        <div class="section-body">
+          <h4>Événements partagés</h4>
+          <div id="profEventsList" class="event-grid"></div>
+        </div>
+      </section>
+
+      <section id="adminPanel" class="content-section hidden">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Direction</p>
+            <h3>Supervision financière et événementielle</h3>
+          </div>
+          <button class="secondary-button" id="refreshAdminData">Rafraîchir</button>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="dashboard-card">
+            <h4>Étudiants</h4>
+            <button class="secondary-button small-button" id="addStudentButton">Ajouter un étudiant</button>
+            <div id="adminStudentForm" class="form-card hidden">
+              <div class="form-group">
+                <label>Nom</label>
+                <input type="text" id="adminStudentName" placeholder="Nom de l'étudiant" />
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="adminStudentEmail" placeholder="Email de l'étudiant" />
+              </div>
+              <div class="form-group">
+                <label>Mot de passe</label>
+                <input type="password" id="adminStudentPassword" placeholder="Mot de passe" />
+              </div>
+              <div class="form-group">
+                <label>Téléphone parent</label>
+                <input type="text" id="adminStudentParent" placeholder="Téléphone du parent" />
+              </div>
+              <div class="form-group">
+                <label>Solde impayé</label>
+                <input type="number" id="adminStudentBalance" placeholder="Montant dû" min="0" step="0.01" />
+              </div>
+              <div class="form-actions">
+                <button class="secondary-button small-button" id="saveStudentButton">Enregistrer</button>
+                <button class="secondary-button small-button" id="cancelStudentForm">Annuler</button>
+              </div>
+            </div>
+            <div class="table-panel">
+              <table class="student-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Nom</th>
+                    <th>Solde</th>
+                    <th>Absences</th>
+                    <th>Parent</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminStudentTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="dashboard-card">
+            <h4>Professeurs</h4>
+            <div id="adminProfessorList" class="event-grid"></div>
+          </div>
+        </div>
+
+        <div class="dashboard-card">
+          <h4>Gestion des événements</h4>
+          <button class="secondary-button small-button" id="addEventButton">Ajouter un événement</button>
+          <div id="adminEventForm" class="form-card hidden">
+            <div class="form-group">
+              <label>Titre</label>
+              <input type="text" id="adminEventTitle" placeholder="Titre de l'événement" />
+            </div>
+            <div class="form-group">
+              <label>Description</label>
+              <input type="text" id="adminEventDescription" placeholder="Description" />
+            </div>
+            <div class="form-group">
+              <label>Date</label>
+              <input type="date" id="adminEventDate" />
+            </div>
+            <div class="form-group checkbox-group">
+              <label><input type="checkbox" id="adminEventShared" /> Partagé aux étudiants</label>
+            </div>
+            <div class="form-actions">
+              <button class="secondary-button small-button" id="saveEventButton">Enregistrer</button>
+              <button class="secondary-button small-button" id="cancelEventForm">Annuler</button>
+            </div>
+          </div>
+          <div id="adminEventsList" class="event-grid"></div>
+        </div>
+      </section>
+
+      <section id="eventsPanel" class="content-section">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Événements</p>
+            <h3>Actualités et partages ESISA</h3>
+          </div>
+        </div>
+        <div id="sharedEvents" class="event-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
